@@ -22,6 +22,22 @@
   <main>
     {{ content }}
   </main>
-  <footer>Daily brief updated at about 05:00 UTC; weekly reports on Sunday mornings.</footer>
+  <footer>Daily brief updated at about 05:55 Central European Time; weekly reports on Saturday mornings.</footer>
+  <script>
+    // Items for the less-watched countries are collapsed (<details>). When a
+    // link such as a key point points to one of them, open it and scroll to it.
+    function openTarget(id) {
+      var el = id && document.getElementById(id);
+      if (!el) return;
+      var box = el.closest('details');
+      if (box) { box.open = true; el.scrollIntoView(); }
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="#"]');
+      if (a) openTarget(a.getAttribute('href').slice(1));
+    });
+    window.addEventListener('hashchange', function () { openTarget(location.hash.slice(1)); });
+    document.addEventListener('DOMContentLoaded', function () { openTarget(location.hash.slice(1)); });
+  </script>
 </body>
 </html>

@@ -75,3 +75,8 @@ footer {
   color: var(--muted);
   font: 0.85rem system-ui, -apple-system, "Segoe UI", sans-serif;
 }
+
+/* Collapsed items (countries other than Kosovo and Serbia): headline only, tap to open. */
+details.item { margin: 0.5em 0; }
+details.item > summary { cursor: pointer; padding: 0.25em 0; }
+details.item[open] { padding-bottom: 0.5em; border-bottom: 1px solid #ddd; }
